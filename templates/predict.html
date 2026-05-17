@@ -1,0 +1,375 @@
+{% extends "base.html" %}
+
+{% block title %}Predict - Brain Tumor Detection{% endblock %}
+
+{% block content %}
+
+<!-- Prediction Section -->
+<section class="prediction-section py-5" style="background-color: #f8fafc; min-height: 100vh;">
+
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="text-center mb-5 pt-5">
+            <h1 class="display-4 fw-bold">
+                <i class="fas fa-brain text-primary me-3"></i>
+                MRI Analysis
+            </h1>
+
+            <p class="lead text-muted">
+                Upload a brain MRI image and get instant machine learning-powered tumor detection results.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Upload Section -->
+            <div class="col-lg-6">
+
+                <div id="uploadArea" class="upload-box text-center">
+
+                    <input type="file" id="imageUpload" accept="image/*" hidden>
+
+                    <i class="fas fa-cloud-upload-alt upload-icon mb-4"></i>
+
+                    <h3 class="fw-bold">Upload MRI Image</h3>
+
+                    <p class="text-muted mb-4">
+                        Drag & drop your MRI image here or click below to browse files.
+                    </p>
+
+                    <button class="btn btn-primary btn-lg px-4"
+                        onclick="document.getElementById('imageUpload').click()">
+
+                        <i class="fas fa-folder-open me-2"></i>
+                        Choose Image
+
+                    </button>
+
+                    <div class="mt-4">
+                        <small class="text-muted">
+                            Supported formats: JPG, JPEG, PNG (Max 16MB)
+                        </small>
+                    </div>
+
+                </div>
+
+                <!-- Image Preview -->
+                <div id="imagePreview" class="mt-4 text-center"></div>
+
+            </div>
+
+            <!-- Configuration -->
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-lg rounded-4 h-100">
+
+                    <div class="card-body p-4">
+
+                        <h3 class="fw-bold mb-4">
+                            <i class="fas fa-cogs text-primary me-2"></i>
+                            Analysis Settings
+                        </h3>
+
+                        <!-- Model Selection -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Select Machine Learning Model
+                            </label>
+
+                            <select class="form-select form-select-lg" id="modelSelect">
+
+                                {% for key, info in models.items() %}
+
+                                <option value="{{ key }}"
+                                    {% if key == 'Random Forest' %}selected{% endif %}>
+
+                                    {{ info.name }} - {{ (info.accuracy * 100)|round(2) }}%
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <small class="text-muted">
+                                Recommended: Random Forest Model
+                            </small>
+
+                        </div>
+
+                        <!-- Model Information -->
+                        <div class="model-info-box mb-4">
+
+                            <h5 class="fw-bold mb-3">
+                                <i class="fas fa-info-circle text-primary me-2"></i>
+                                Model Information
+                            </h5>
+
+                            <p class="mb-2">
+                                <strong>Description:</strong>
+                                <span id="modelDescription">
+                                    {{ (models.values()|list|first).description }}
+                                </span>
+                            </p>
+
+                            <p class="mb-0">
+                                <strong>Accuracy:</strong>
+
+                                <span class="badge bg-success fs-6"
+                                    id="modelAccuracy">
+
+                                    {{ ((models.values()|list|first).accuracy * 100)|round(2) }}%
+
+                                </span>
+                            </p>
+
+                        </div>
+
+                        <!-- Predict Button -->
+                        <button id="predictBtn"
+                            class="btn btn-primary btn-lg w-100 py-3"
+                            disabled>
+
+                            <i class="fas fa-brain me-2"></i>
+                            Analyze MRI Scan
+
+                        </button>
+
+                        <div class="text-center mt-3">
+
+                            <small class="text-muted">
+                                <i class="fas fa-lock me-1"></i>
+                                Your uploaded images are processed securely.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Spinner -->
+        <div id="spinnerContainer" class="text-center py-5" style="display:none;">
+
+            <div class="spinner-border text-primary"
+                style="width: 5rem; height: 5rem;"
+                role="status">
+
+                <span class="visually-hidden">Loading...</span>
+
+            </div>
+
+            <h3 class="mt-4 fw-bold">
+                <i class="fas fa-brain fa-beat me-2"></i>
+                Analyzing MRI Image...
+            </h3>
+
+            <p class="text-muted">
+                Please wait while the AI model processes your MRI scan.
+            </p>
+
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="mt-5" style="display:none;"></div>
+
+        <!-- Instructions -->
+        <div class="card border-0 shadow-sm rounded-4 mt-5">
+
+            <div class="card-body p-4">
+
+                <h3 class="fw-bold mb-4">
+                    <i class="fas fa-question-circle text-primary me-2"></i>
+                    How to Use
+                </h3>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+
+                        <div class="text-center">
+
+                            <div class="step-circle mb-3">1</div>
+
+                            <h5>Upload Image</h5>
+
+                            <p class="text-muted">
+                                Upload a brain MRI image in JPG, JPEG or PNG format.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="text-center">
+
+                            <div class="step-circle mb-3">2</div>
+
+                            <h5>Select Model</h5>
+
+                            <p class="text-muted">
+                                Choose your preferred machine learning model.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="text-center">
+
+                            <div class="step-circle mb-3">3</div>
+
+                            <h5>Get Results</h5>
+
+                            <p class="text-muted">
+                                View prediction result with confidence score instantly.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Styles -->
+<style>
+
+.upload-box {
+    border: 3px dashed #2563eb;
+    border-radius: 20px;
+    padding: 60px 30px;
+    background: white;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-box:hover {
+    background: #eff6ff;
+    transform: translateY(-5px);
+}
+
+.upload-icon {
+    font-size: 80px;
+    color: #2563eb;
+}
+
+#imagePreview img {
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.model-info-box {
+    background: #f1f5f9;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.step-circle {
+    width: 70px;
+    height: 70px;
+    background: #2563eb;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.card {
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+// Model Information
+const modelInfo = {
+
+    {% for key, info in models.items() %}
+
+    "{{ key }}": {
+
+        description: "{{ info.description }}",
+        accuracy: {{ info.accuracy }}
+
+    }{% if not loop.last %},{% endif %}
+
+    {% endfor %}
+
+};
+
+// Update Model Information
+document.getElementById('modelSelect').addEventListener('change', function () {
+
+    const selectedModel = this.value;
+    const info = modelInfo[selectedModel];
+
+    document.getElementById('modelDescription').textContent = info.description;
+
+    document.getElementById('modelAccuracy').textContent =
+        (info.accuracy * 100).toFixed(2) + '%';
+
+});
+
+// Upload Preview
+const imageUpload = document.getElementById('imageUpload');
+const imagePreview = document.getElementById('imagePreview');
+const predictBtn = document.getElementById('predictBtn');
+
+imageUpload.addEventListener('change', function () {
+
+    const file = this.files[0];
+
+    if (file) {
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+
+            imagePreview.innerHTML = `
+                <img src="${e.target.result}" class="img-fluid">
+            `;
+
+        };
+
+        reader.readAsDataURL(file);
+
+        predictBtn.disabled = false;
+    }
+
+});
+
+</script>
+
+{% endblock %}

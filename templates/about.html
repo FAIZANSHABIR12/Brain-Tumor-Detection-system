@@ -1,0 +1,464 @@
+{% extends "base.html" %}
+
+{% block title %}About - Brain Tumor Detection{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="about-hero py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row align-items-center py-5">
+            
+            <div class="col-lg-6 text-white">
+                <h1 class="display-4 fw-bold mb-4">
+                    About Our Project
+                </h1>
+
+                <p class="lead">
+                    Advanced Deep Learning and Machine Learning powered system 
+                    for detecting brain tumors from MRI images using 
+                    VGG16, ResNet50, MobileNetV2, and Random Forest models.
+                </p>
+            </div>
+
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-brain fa-10x text-white opacity-75"></i>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Project Overview -->
+<section class="py-5">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+                <div class="about-card">
+
+                    <h2 class="mb-4">
+                        <i class="fas fa-info-circle text-primary me-2"></i>
+                        Project Overview
+                    </h2>
+
+                    <p class="lead">
+                        This Brain Tumor Detection system uses Artificial Intelligence 
+                        to analyze MRI brain scans and detect tumors with high accuracy.
+                    </p>
+
+                    <p>
+                        Our system combines Deep Learning and Machine Learning models 
+                        trained on MRI datasets to provide reliable prediction results 
+                        in real-time.
+                    </p>
+
+                    <h3 class="mt-5 mb-3">
+                        <i class="fas fa-bullseye text-primary me-2"></i>
+                        Key Objectives
+                    </h3>
+
+                    <ul class="list-unstyled">
+
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Early Detection:</strong>
+                            Help doctors identify brain tumors at early stages.
+                        </li>
+
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>High Accuracy:</strong>
+                            Reliable predictions using CNN and transfer learning models.
+                        </li>
+
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>Fast Analysis:</strong>
+                            Generate instant MRI analysis results.
+                        </li>
+
+                        <li class="mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>User Friendly:</strong>
+                            Easy MRI upload and prediction interface.
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="col-lg-4">
+
+                <div class="about-card bg-light">
+
+                    <h4 class="mb-4">
+                        <i class="fas fa-chart-line text-primary me-2"></i>
+                        Project Statistics
+                    </h4>
+
+                    <div class="mb-4">
+                        <h2 class="text-primary mb-0">4</h2>
+                        <p class="text-muted mb-0">AI Models</p>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-4">
+                        <h2 class="text-primary mb-0">253</h2>
+                        <p class="text-muted mb-0">MRI Images</p>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-4">
+                        <h2 class="text-primary mb-0">89%</h2>
+                        <p class="text-muted mb-0">Best Accuracy</p>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-4">
+                        <h2 class="text-primary mb-0">24/7</h2>
+                        <p class="text-muted mb-0">Prediction Availability</p>
+                    </div>
+
+                </div>
+
+                <!-- Technologies -->
+                <div class="about-card mt-4">
+
+                    <h4 class="mb-3">
+                        <i class="fas fa-code text-primary me-2"></i>
+                        Technologies Used
+                    </h4>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <span class="badge bg-primary">TensorFlow</span>
+                        <span class="badge bg-danger">Keras</span>
+                        <span class="badge bg-success">Flask</span>
+                        <span class="badge bg-info">OpenCV</span>
+                        <span class="badge bg-warning text-dark">NumPy</span>
+                        <span class="badge bg-dark">Python</span>
+                        <span class="badge bg-secondary">Bootstrap</span>
+                        <span class="badge bg-primary">CNN</span>
+                        <span class="badge bg-success">Random Forest</span>
+                        <span class="badge bg-danger">Deep Learning</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- Models Section -->
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">
+                AI Models Used
+            </h2>
+
+            <p class="lead text-muted">
+                Multiple Deep Learning and Machine Learning models
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- VGG16 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="about-card text-center">
+
+                    <div class="model-icon mb-3">
+                        <i class="fas fa-brain fa-3x text-primary"></i>
+                    </div>
+
+                    <h4>VGG16</h4>
+
+                    <p class="text-muted small">
+                        Transfer Learning Model
+                    </p>
+
+                    <div class="progress mb-2" style="height:25px;">
+                        <div class="progress-bar bg-primary" style="width:84%">
+                            84%
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ResNet50 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="about-card text-center">
+
+                    <div class="model-icon mb-3">
+                        <i class="fas fa-network-wired fa-3x text-danger"></i>
+                    </div>
+
+                    <h4>ResNet50</h4>
+
+                    <p class="text-muted small">
+                        Residual Neural Network
+                    </p>
+
+                    <div class="progress mb-2" style="height:25px;">
+                        <div class="progress-bar bg-danger" style="width:78%">
+                            78%
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MobileNet -->
+            <div class="col-md-6 col-lg-3">
+                <div class="about-card text-center">
+
+                    <div class="model-icon mb-3">
+                        <i class="fas fa-mobile-alt fa-3x text-warning"></i>
+                    </div>
+
+                    <h4>MobileNetV2</h4>
+
+                    <p class="text-muted small">
+                        Lightweight CNN Model
+                    </p>
+
+                    <div class="progress mb-2" style="height:25px;">
+                        <div class="progress-bar bg-warning" style="width:80%">
+                            80%
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Random Forest -->
+            <div class="col-md-6 col-lg-3">
+                <div class="about-card text-center">
+
+                    <div class="model-icon mb-3">
+                        <i class="fas fa-tree fa-3x text-success"></i>
+                    </div>
+
+                    <h4>Random Forest</h4>
+
+                    <p class="text-muted small">
+                        Machine Learning Model
+                    </p>
+
+                    <div class="progress mb-2" style="height:25px;">
+                        <div class="progress-bar bg-success" style="width:89%">
+                            89%
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- How It Works -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">How It Works</h2>
+
+            <p class="lead text-muted">
+                AI-powered brain tumor detection workflow
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <div class="about-card text-center">
+
+                    <div class="step-number mb-3">1</div>
+
+                    <h4>Image Upload</h4>
+
+                    <p class="text-muted">
+                        Users upload MRI images through the web interface.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="about-card text-center">
+
+                    <div class="step-number mb-3">2</div>
+
+                    <h4>AI Analysis</h4>
+
+                    <p class="text-muted">
+                        Deep learning and machine learning models analyze MRI patterns.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="about-card text-center">
+
+                    <div class="step-number mb-3">3</div>
+
+                    <h4>Prediction Result</h4>
+
+                    <p class="text-muted">
+                        The system generates tumor prediction with confidence score.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Dataset -->
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <h2 class="display-6 fw-bold mb-4">
+                    Dataset Information
+                </h2>
+
+                <p class="lead">
+                    Our AI models are trained on MRI brain scan datasets 
+                    collected from Kaggle.
+                </p>
+
+                <ul class="list-unstyled">
+
+                    <li class="mb-3">
+                        <i class="fas fa-database text-primary me-2"></i>
+                        <strong>Total Images:</strong> 253 MRI Scans
+                    </li>
+
+                    <li class="mb-3">
+                        <i class="fas fa-chart-pie text-primary me-2"></i>
+                        <strong>Training Set:</strong> 161 Images
+                    </li>
+
+                    <li class="mb-3">
+                        <i class="fas fa-check-double text-primary me-2"></i>
+                        <strong>Validation Set:</strong> 41 Images
+                    </li>
+
+                    <li class="mb-3">
+                        <i class="fas fa-flask text-primary me-2"></i>
+                        <strong>Test Set:</strong> 51 Images
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="about-card">
+
+                    <h4 class="mb-4 text-center">
+                        Model Performance
+                    </h4>
+
+                    <table class="table table-hover">
+
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Model</th>
+                                <th>Accuracy</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Random Forest</td>
+                                <td><span class="badge bg-success">89%</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>VGG16</td>
+                                <td><span class="badge bg-primary">84%</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>MobileNetV2</td>
+                                <td><span class="badge bg-warning text-dark">80%</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>ResNet50</td>
+                                <td><span class="badge bg-danger">78%</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Contact -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <h2 class="display-5 fw-bold mb-4">
+                Ready to Try?
+            </h2>
+
+            <p class="lead text-muted mb-4">
+                Upload your MRI image and get instant AI-powered analysis.
+            </p>
+
+            <a href="/predict" class="btn btn-primary btn-lg">
+                <i class="fas fa-upload me-2"></i>
+                Upload MRI Image
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Brain Tumor Detection{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-brain me-2 text-info"></i>
+                Brain Tumor Detection
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home me-1"></i> Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">
+                            <i class="fas fa-info-circle me-1"></i> About
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/visualization">
+                            <i class="fas fa-chart-bar me-1"></i> Visualization
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary px-4 rounded-pill" href="/predict">
+                            <i class="fas fa-heartbeat me-1"></i> Predict
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main style="margin-top: 85px;">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <!-- Project Info -->
+                <div class="col-md-4">
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-brain me-2 text-info"></i>
+                        Brain Tumor Detection
+                    </h5>
+
+                    <p class="text-light opacity-75">
+                        AI-powered MRI analysis system for detecting brain tumors
+                        using Machine Learning and Deep Learning models.
+                    </p>
+
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-md-4">
+
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+
+                    <ul class="list-unstyled footer-links">
+
+                        <li class="mb-2">
+                            <a href="/" class="text-decoration-none text-light opacity-75">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="mb-2">
+                            <a href="/about" class="text-decoration-none text-light opacity-75">
+                                About
+                            </a>
+                        </li>
+
+                        <li class="mb-2">
+                            <a href="/visualization" class="text-decoration-none text-light opacity-75">
+                                Visualization
+                            </a>
+                        </li>
+
+                        <li class="mb-2">
+                            <a href="/predict" class="text-decoration-none text-light opacity-75">
+                                Predict
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Contact -->
+                <div class="col-md-4">
+
+                    <h5 class="fw-bold mb-3">Contact</h5>
+
+                    <p class="text-light opacity-75 mb-2">
+                        <i class="fas fa-envelope me-2 text-info"></i>
+                        aryandhiman797@gmail.com
+                    </p>
+
+                    <p class="text-light opacity-75 mb-2">
+                        <i class="fas fa-envelope me-2 text-info"></i>
+                        nikhilworking23@gmail.com
+                    </p>
+
+                    <p class="text-light opacity-75">
+                        <i class="fas fa-globe me-2 text-info"></i>
+                        intent__aryan | niiiikhilll
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr class="border-secondary my-4">
+
+            <!-- Copyright -->
+            <div class="text-center">
+
+                <p class="mb-1">
+                    © 2026 Brain Tumor Detection Project
+                </p>
+
+                <small class="text-light opacity-75">
+                    Developed using Flask, Python, Machine Learning & Deep Learning
+                </small>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- ================= SCRIPTS ================= -->
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

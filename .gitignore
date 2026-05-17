@@ -1,0 +1,26 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.swp
+
+# macOS artifacts
+.DS_Store
+
+# Logs
+*.log
+
+# Model and binary artifacts
+models/*.h5
+models/*.pkl
+models/*.ckpt
+models/*.joblib
+models/*.npz
+
+# Data and uploads not required in repo
+dataset/
+static/uploads/
+
+# VS Code settings
+.vscode/
